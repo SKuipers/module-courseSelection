@@ -1,8 +1,9 @@
 CHANGELOG
 =========
+
 v1.3.00
 -------
-Fixed process scripts so a direct link cannot run them
+Updated copy-to-next-year links to post directly to the process scripts
 
 v1.2.12
 -------
