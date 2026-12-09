@@ -27,13 +27,8 @@ if (isActionAccessible($guid, $connection2, '/modules/Course Selection/meta_mana
 
     $page->navigator->addSchoolYearNavigation($gibbonSchoolYearID);
 
-    echo "<p class='text-right mb-2 text-xs'>";
-        $navigation = new SchoolYearNavigation($pdo, $session);
-        $nextYear = $navigation->getNextYear($gibbonSchoolYearID);
-        if (!empty($nextYear)) {
-            echo "<a href='" . $session->get('absoluteURL') . '/modules/'.$session->get('module')."/meta_manage_copyProcess.php?gibbonSchoolYearID=$gibbonSchoolYearID&gibbonSchoolYearIDNext=".$nextYear['gibbonSchoolYearID']."' onclick='return confirm(\"Are you sure you want to do this? All meta data from this year will be copied.\")'>" . __('Copy All To Next Year') . "<img style='margin-left: 5px' title='" . __('Copy All To Next Year') . "' src='./themes/" . $session->get('gibbonThemeName') . "/img/copy.png'/></a>";
-        }
-    echo '</p>';
+    $navigation = new SchoolYearNavigation($pdo, $session);
+    $nextYear = $navigation->getNextYear($gibbonSchoolYearID);
 
     $gateway = $container->get(MetaDataGateway::class);
 
@@ -48,6 +43,17 @@ if (isActionAccessible($guid, $connection2, '/modules/Course Selection/meta_mana
     // TABLE
     $table = DataTable::createPaginated('metaData', $criteria);
     $table->setTitle(__('View'));
+
+    if (!empty($nextYear)) {
+        $table->addHeaderAction('copy', __('Copy All To Next Year'))
+            ->setURL('/modules/Course Selection/meta_manage_copyProcess.php')
+            ->addParam('gibbonSchoolYearID', $gibbonSchoolYearID)
+            ->addParam('gibbonSchoolYearIDNext', $nextYear['gibbonSchoolYearID'])
+            ->setIcon('copy')
+            ->addConfirmation(__('Are you sure you want to do this? All meta data from this year will be copied.'))
+            ->displayLabel()
+            ->directLink();
+    }
 
     $table->addHeaderAction('add', __('Add'))
         ->addParam('gibbonSchoolYearID', $gibbonSchoolYearID)

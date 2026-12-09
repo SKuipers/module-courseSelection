@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+v1.3.00
+-------
+Updated copy-to-next-year links to post directly to the process scripts
+
 v1.2.12
 -------
 Fixed the error to use the correct class in search filters
